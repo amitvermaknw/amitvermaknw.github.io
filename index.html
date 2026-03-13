@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amit Verma — Senior Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --card: #ffffff;
+      --border: #e8eaed;
+      --accent: #1a6ef5;
+      --accent-light: #e8f0fe;
+      --accent2: #0f4fc2;
+      --text: #111827;
+      --muted: #6b7280;
+      --serif: 'Playfair Display', serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--surface);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 4rem;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.2s;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 4rem;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 60%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -150px;
+      right: -150px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(26, 110, 245, 0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 500;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .hero-title-sub {
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-bio {
+      color: var(--muted);
+      font-size: 0.97rem;
+      max-width: 500px;
+      margin-bottom: 2rem;
+      line-height: 1.85;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      font-size: 0.71rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 20px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 4px;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(26, 110, 245, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent2);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(26, 110, 245, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+    }
+
+    .hero-avatar-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .avatar-ring {
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      border: 1.5px solid #d1dff9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: spin 25s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .avatar-ring::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      transform: translateX(-50%);
+      box-shadow: 0 0 12px rgba(26, 110, 245, 0.5);
+    }
+
+    .avatar-inner {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #dbeafe, #eff6ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 4.5rem;
+      font-weight: 900;
+      color: var(--accent);
+      animation: counter-spin 25s linear infinite;
+      border: 1px solid #c7d8fb;
+      overflow: hidden;
+    }
+
+    @keyframes counter-spin {
+      to {
+        transform: rotate(-360deg);
+      }
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-top: 0.2rem;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 6rem 4rem;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      max-width: 50px;
+      height: 1.5px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    /* SKILLS */
+    #skills {
+      background: var(--surface);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(26, 110, 245, 0.1);
+    }
+
+    .skill-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-title {
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .skill-desc {
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.65;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.75rem;
+    }
+
+    .tag {
+      font-size: 0.68rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      border: 1px solid var(--border);
+    }
+
+    /* EXPERIENCE */
+    #experience {
+      background: var(--bg);
+    }
+
+    .timeline {
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      padding-left: 2.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2.5px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .timeline-date {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+      font-weight: 500;
+    }
+
+    .timeline-role {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+    }
+
+    .timeline-company {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+    }
+
+    .timeline-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .timeline-points li {
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding-left: 1.2rem;
+      position: relative;
+      line-height: 1.7;
+    }
+
+    .timeline-points li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    /* PROJECTS */
+    #projects {
+      background: var(--surface);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      position: relative;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      overflow: hidden;
+    }
+
+    .project-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(26, 110, 245, 0.12);
+    }
+
+    .project-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .project-num {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--border);
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      line-height: 1;
+    }
+
+    .project-type {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+    }
+
+    .project-name {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 1.25rem;
+      line-height: 1.75;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .project-link {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .project-link:hover {
+      color: var(--accent);
+    }
+
+    .project-link svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* AI SECTION */
+    #aiprojects {
+      background: var(--bg);
+    }
+
+    .ai-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .ai-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 1.75rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .ai-card:hover {
+      box-shadow: 0 6px 20px rgba(26, 110, 245, 0.1);
+      transform: translateX(4px);
+    }
+
+    .ai-card-title {
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .ai-card-desc {
+      color: var(--muted);
+      font-size: 0.87rem;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    /* EDUCATION */
+    #education {
+      background: var(--surface);
+    }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .edu-col h3 {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .edu-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .edu-degree {
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    .edu-school {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 0.2rem;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .cert-item:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(26, 110, 245, 0.08);
+    }
+
+    .cert-icon {
+      font-size: 1.4rem;
+    }
+
+    .cert-name {
+      font-weight: 500;
+      font-size: 0.88rem;
+    }
+
+    .cert-body {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* CONTACT */
+    #contact {
+      background: var(--bg);
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-tagline {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-tagline span {
+      color: var(--accent);
+    }
+
+    .contact-note {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: all 0.2s;
+      background: var(--card);
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateX(4px);
+      box-shadow: 0 4px 12px rgba(26, 110, 245, 0.08);
+    }
+
+    .contact-emoji {
+      font-size: 1.2rem;
+    }
+
+    .contact-detail {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    .contact-name {
+      font-weight: 500;
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      background: var(--surface);
+    }
+
+    /* ANIMATIONS */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: fadeUp 0.65s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .delay-1 {
+      animation-delay: 0.1s;
+    }
+
+    .delay-2 {
+      animation-delay: 0.2s;
+    }
+
+    .delay-3 {
+      animation-delay: 0.3s;
+    }
+
+    .delay-4 {
+      animation-delay: 0.45s;
+    }
+
+    .delay-5 {
+      animation-delay: 0.6s;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        font-size: 0.75rem;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 7rem 1.5rem 3rem;
+        text-align: center;
+      }
+
+      .hero-eyebrow {
+        justify-content: center;
+      }
+
+      .hero-bio {
+        margin: 0 auto 1.5rem;
+      }
+
+      .hero-cta {
+        justify-content: center;
+      }
+
+      .hero-avatar-wrap {
+        order: -1;
+      }
+
+      .hero-stats {
+        justify-content: center;
+      }
+
+      .hero-badges {
+        justify-content: center;
+      }
+
+      section {
+        padding: 4rem 1.5rem;
+      }
+
+      .contact-wrap {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .edu-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+        padding: 1.5rem;
+      }
+
+      .projects-grid,
+      .ai-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="nav-logo">AV. Portfolio</a>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#aiprojects">AI / ML</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div>
+      <p class="hero-eyebrow fade-up">GCP Certified Architect · 15+ Years Experience</p>
+      <h1 class="fade-up delay-1">Amit Verma</h1>
+      <p class="hero-title-sub fade-up delay-2">Senior Software Engineer · Full-Stack &amp; Cloud</p>
+      <p class="hero-bio fade-up delay-2">
+        Results-driven GCP Certified Architect and Full-Stack Developer with 15+ years delivering scalable, cloud-native
+        enterprise solutions. Currently building enterprise-wide GitOps deployment solutions and full-stack applications
+        at
+        American Express, while actively working on AI/ML — Agentic AI, RAG pipelines, and Vertex AI.
+      </p>
+      <div class="hero-badges fade-up delay-3">
+        <span class="badge">GCP Certified Architect</span>
+        <span class="badge">Full-Stack</span>
+        <span class="badge">AI / ML</span>
+        <span class="badge">GitOps · Argo CD</span>
+        <span class="badge">Phoenix, AZ</span>
+      </div>
+      <div class="hero-cta fade-up delay-3">
+        <a href="#projects" class="btn btn-primary">View My Work ↓</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+      <div class="hero-stats fade-up delay-4">
+        <div>
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div>
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Companies</div>
+        </div>
+        <div>
+          <div class="stat-num">2</div>
+          <div class="stat-label">Cloud Certs</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-avatar-wrap fade-up delay-5">
+      <div class="avatar-ring">
+        <div class="avatar-inner"><img src="./Amit_Verma.jpg" height="260px" width="200px" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">What I do</p>
+    <h2>Skills &amp; Technologies</h2>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-title">Frontend Development</div>
+        <div class="skill-desc">Building responsive, accessible UIs with modern frameworks and clean component
+          architecture.</div>
+        <div class="skill-tags">
+          <span class="tag">React.js</span><span class="tag">Next.js</span>
+          <span class="tag">TypeScript</span><span class="tag">JavaScript</span>
+          <span class="tag">Tailwind</span><span class="tag">Bootstrap</span>
+          <span class="tag">HTML5</span><span class="tag">CSS3</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🛠</div>
+        <div class="skill-title">Backend &amp; APIs</div>
+        <div class="skill-desc">Designing scalable APIs and server-side applications with robust architecture patterns.
+        </div>
+        <div class="skill-tags">
+          <span class="tag">Node.js</span><span class="tag">Express.js</span>
+          <span class="tag">Python</span><span class="tag">RESTful APIs</span><span class="tag">gRPC</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">☁️</div>
+        <div class="skill-title">Cloud &amp; DevOps</div>
+        <div class="skill-desc">Deploying and managing cloud infrastructure, CI/CD pipelines and containerised
+          workloads.</div>
+        <div class="skill-tags">
+          <span class="tag">GCP</span><span class="tag">AWS</span><span class="tag">Firebase</span>
+          <span class="tag">Argo CD</span><span class="tag">Docker</span>
+          <span class="tag">GitHub Actions</span><span class="tag">Jenkins</span><span class="tag">Ansible</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🗄</div>
+        <div class="skill-title">Databases</div>
+        <div class="skill-desc">Working with relational and NoSQL databases to model and query data at scale.</div>
+        <div class="skill-tags">
+          <span class="tag">Firestore</span><span class="tag">MongoDB</span><span class="tag">PostgreSQL</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-title">AI / ML</div>
+        <div class="skill-desc">Building intelligent systems with LLMs, RAG pipelines, fine-tuning, and agentic
+          workflows.</div>
+        <div class="skill-tags">
+          <span class="tag">CrewAI</span><span class="tag">Hugging Face</span>
+          <span class="tag">RAG</span><span class="tag">PyTorch</span>
+          <span class="tag">Vertex AI</span><span class="tag">ChatGPT API</span>
+          <span class="tag">T5 Fine-tuning</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🏛</div>
+        <div class="skill-title">Architecture</div>
+        <div class="skill-desc">Designing resilient, maintainable systems using modern architectural principles.</div>
+        <div class="skill-tags">
+          <span class="tag">Microservices</span><span class="tag">GitOps</span>
+          <span class="tag">Event-Driven</span><span class="tag">Observer Pattern</span>
+          <span class="tag">Modular Architecture</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">Career</p>
+    <h2>Work Experience</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">Sep 2017 – Present</div>
+        <div class="timeline-role">Senior Software Engineer</div>
+        <div class="timeline-company">American Express (via Data System Integration Group) · Phoenix, AZ</div>
+        <ul class="timeline-points">
+          <li>Leading enterprise-wide CD standardisation across cloud platforms using Argo CD and GitOps, adopted by 70%
+            of engineering teams.</li>
+          <li>Building a GitHub App-based push sync mechanism improving deployment speed and reducing GitHub API calls
+            by 90%.</li>
+          <li>Built and maintained the full-stack Deployment Tool Center (DTC) CI/CD orchestration platform used by
+            hundreds of teams, cutting manual deployment effort by 100%.</li>
+          <li>Designed a self-service Distribution Group Email Portal saving 30+ hours/month across 900+ distribution
+            groups and hundreds of business units.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Feb 2017 – Aug 2017</div>
+        <div class="timeline-role">UI Lead</div>
+        <div class="timeline-company">Williams Energy (via Data System Integration Group) · Salt Lake City, UT</div>
+        <ul class="timeline-points">
+          <li>Led distributed onshore/offshore UI team migrating a legacy Flex-based ERP system to a modern
+            HTML5/AngularJS stack, enabling mobile compatibility.</li>
+          <li>Built a reusable frontend framework using Kendo UI and AngularJS, reducing new developer ramp-up time
+            significantly.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Nov 2016 – Jan 2017</div>
+        <div class="timeline-role">Front-End Developer</div>
+        <div class="timeline-company">APEasy · Columbus, OH</div>
+        <ul class="timeline-points">
+          <li>Built a full-featured Quotation Management System integrated with Pipedrive CRM, Stripe payments, and
+            automated recurring billing supporting 150+ active clients at launch.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Jun 2013 – Apr 2015</div>
+        <div class="timeline-role">Web Application Developer</div>
+        <div class="timeline-company">JR Technologies · Mumbai, India</div>
+        <ul class="timeline-points">
+          <li>Designed and built an NDC-compliant airline booking API (Sabre JSON) covering flight search, seat
+            selection, ticketing, cancellations, and CRM integration for B2B/B2C clients.</li>
+          <li>Developed a hotel booking system with full reservation lifecycle management using Sabre API integration.
+          </li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Jan 2009 – May 2013</div>
+        <div class="timeline-role">Software Developer</div>
+        <div class="timeline-company">Sarvatman Technologies · Indore, India</div>
+        <ul class="timeline-points">
+          <li>Designed and built a Micro-finance Portal covering loan management, group management, multi-branch
+            operations, and payments using MVC architecture.</li>
+          <li>Owned the Group Management module end-to-end including CRUD operations and server-side report generation.
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PERSONAL PROJECTS -->
+  <section id="projects">
+    <p class="section-label">Portfolio</p>
+    <h2>Personal Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-type">Agentic AI</div>
+        <div class="project-name">Market Analysis Agent</div>
+        <div class="project-desc">Agentic AI system for financial market analysis and automated social media content
+          generation using a multi-agent CrewAI workflow.</div>
+        <div class="skill-tags" style="margin-bottom:1.25rem;">
+          <span class="tag">Python</span><span class="tag">CrewAI</span>
+          <span class="tag">OpenAI</span><span class="tag">Pydantic</span><span class="tag">SerperDev</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/amitvermaknw/market-analysis-agent" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-type">RAG Pipeline</div>
+        <div class="project-name">RAG Article Summarization</div>
+        <div class="project-desc">Retrieval-Augmented Generation pipeline for article search and summarization backed by
+          BigQuery, GCP Cloud Functions, and Firestore.</div>
+        <div class="skill-tags" style="margin-bottom:1.25rem;">
+          <span class="tag">Python</span><span class="tag">CrewAI</span>
+          <span class="tag">OpenAI</span><span class="tag">BigQuery</span>
+          <span class="tag">GCP</span><span class="tag">Firestore</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/amitvermaknw/rag-with-crewai-flow" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <div class="project-type">Model Fine-Tuning</div>
+        <div class="project-name">Fine-Tune T5-Small</div>
+        <div class="project-desc">Fine-tuned Google's T5-Small model on the CNN/DailyMail dataset for article
+          summarization using Hugging Face Transformers and PyTorch.</div>
+        <div class="skill-tags" style="margin-bottom:1.25rem;">
+          <span class="tag">Python</span><span class="tag">Hugging Face</span>
+          <span class="tag">PyTorch</span><span class="tag">T5</span><span class="tag">Vertex AI</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/amitvermaknw/fine-tune-t5-small-model" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">04</div>
+        <div class="project-type">Mobile Web App · Side Project</div>
+        <div class="project-name">inbits.co</div>
+        <div class="project-desc">News summary mobile web app built with Next.js and OpenAI. Currently integrating a
+          RAG-based news search pipeline using fine-tuned T5 models.</div>
+        <div class="skill-tags" style="margin-bottom:1.25rem;">
+          <span class="tag">Next.js</span><span class="tag">OpenAI</span>
+          <span class="tag">RAG</span><span class="tag">T5</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/amitvermaknw/inbits" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+            GitHub
+          </a>
+          <a href="https://www.inbits.co" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            InBits.co
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">04</div>
+        <div class="project-type">Mobile Web App · Side Project</div>
+        <div class="project-name">DealsBurst.com</div>
+        <div class="project-desc">Deals app for mobile web app built with react.js in front end and node.js at service
+          side. integrated
+          with firebase database and hosted on firebase app hosting.</div>
+        <div class="skill-tags" style="margin-bottom:1.25rem;">
+          <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Algolia</span>
+          <span class="tag">Firebase Database</span><span class="tag">Cloudinary</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/amitvermaknw/dealsburst" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+            GitHub
+          </a>
+          <a href="https://www.dealsburst.com" target="_blank" class="project-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            InBits.co
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AI / ML -->
+  <section id="aiprojects">
+    <p class="section-label">Current Focus</p>
+    <h2>AI / ML Initiatives</h2>
+    <div class="ai-grid">
+
+      <div class="ai-card">
+        <div class="ai-card-title">🤖 Agentic AI — Financial Analysis</div>
+        <div class="ai-card-desc">Multi-agent CrewAI workflow for financial market analysis and automated social media
+          content generation, grounded with web search via SerperDev.</div>
+        <div class="skill-tags"><span class="tag">CrewAI</span><span class="tag">OpenAI</span><span
+            class="tag">Python</span></div>
+      </div>
+
+      <div class="ai-card">
+        <div class="ai-card-title">📚 RAG Pipeline — inbits.co</div>
+        <div class="ai-card-desc">Building a Retrieval-Augmented Generation search capability for inbits.co combining
+          news ingestion, vector search, and article summarization for mobile users.</div>
+        <div class="skill-tags"><span class="tag">RAG</span><span class="tag">Firestore</span><span
+            class="tag">GCP</span></div>
+      </div>
+
+      <div class="ai-card">
+        <div class="ai-card-title">🔬 Model Fine-Tuning — T5-Small</div>
+        <div class="ai-card-desc">Fine-tuning T5-Small on news summarization datasets with Hugging Face and PyTorch,
+          with ongoing Vertex AI integration for production deployment.</div>
+        <div class="skill-tags"><span class="tag">Hugging Face</span><span class="tag">PyTorch</span><span
+            class="tag">Vertex AI</span></div>
+      </div>
+
+      <div class="ai-card">
+        <div class="ai-card-title">🧠 Deep Learning — CNN Architectures</div>
+        <div class="ai-card-desc">Implementing CNN deep learning architectures in PyTorch, including dataset
+          preparation, transformations, and end-to-end model training workflows.</div>
+        <div class="skill-tags"><span class="tag">CNN</span><span class="tag">PyTorch</span><span class="tag">Deep
+            Learning</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">Credentials</p>
+    <h2>Education &amp; Certifications</h2>
+    <div class="edu-grid">
+
+      <div class="edu-col">
+        <h3>Education</h3>
+        <div class="edu-item">
+          <div class="edu-degree">Master's in Information Technology</div>
+          <div class="edu-school">University of the Cumberlands</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">B.E. in Electronics &amp; Telecommunication</div>
+          <div class="edu-school">Devi Ahilya University (IET)</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">Diploma in Information Technology</div>
+          <div class="edu-school">Rajiv Gandhi Technical University (SATI)</div>
+        </div>
+      </div>
+
+      <div class="edu-col">
+        <h3>Certifications</h3>
+        <div class="cert-item">
+          <span class="cert-icon">☁️</span>
+          <div>
+            <div class="cert-name">Google Cloud Professional Architect</div>
+            <div class="cert-body">Google Cloud Platform · Certified</div>
+          </div>
+        </div>
+        <div class="cert-item">
+          <span class="cert-icon">🟠</span>
+          <div>
+            <div class="cert-name">AWS Certified Developer</div>
+            <div class="cert-body">Amazon Web Services · Certified</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-wrap">
+      <div>
+        <p class="section-label">Let's connect</p>
+        <h2 class="contact-tagline">Got a project?<br /><span>Let's build</span> something great.</h2>
+        <p class="contact-note">
+          Open to discussing senior engineering roles, cloud architecture, full-stack work, or AI/ML collaborations.
+          Based in Phoenix, AZ — happy to connect remotely or locally.
+        </p>
+        <a href="mailto:amitfromus@zoho.com" class="btn btn-primary">Send Me an Email →</a>
+      </div>
+      <div class="contact-links">
+
+        <a href="mailto:amitfromus@zoho.com" class="contact-item">
+          <span class="contact-emoji">✉️</span>
+          <div>
+            <div class="contact-name">Email</div>
+            <div class="contact-detail">amitfromus@gmail.com</div>
+          </div>
+        </a>
+
+        <a href="tel:6232290191" class="contact-item">
+          <span class="contact-emoji">📞</span>
+          <div>
+            <div class="contact-name">Phone</div>
+            <div class="contact-detail">623-229-0191</div>
+          </div>
+        </a>
+
+        <a href="https://linkedin.com/in/amitvermaknw" target="_blank" class="contact-item">
+          <span class="contact-emoji">💼</span>
+          <div>
+            <div class="contact-name">LinkedIn</div>
+            <div class="contact-detail">linkedin.com/in/amitvermaknw</div>
+          </div>
+        </a>
+
+        <a href="https://github.com/amitvermaknw" target="_blank" class="contact-item">
+          <span class="contact-emoji">🐙</span>
+          <div>
+            <div class="contact-name">GitHub</div>
+            <div class="contact-detail">github.com/amitvermaknw</div>
+          </div>
+        </a>
+
+        <a href="#" class="contact-item">
+          <span class="contact-emoji">📍</span>
+          <div>
+            <div class="contact-name">Location</div>
+            <div class="contact-detail">Phoenix, AZ</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2025 Amit Verma. All rights reserved.</span>
+    <span>Built with HTML, CSS &amp; GitHub Pages</span>
+  </footer>
+
+</body>
+
+</html>
