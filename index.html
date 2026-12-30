@@ -4,7 +4,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amit Verma — Senior Software Engineer</title>
+  <title>Amit Verma — Senior Software Engineer | Agentic AI &amp; AI Platform</title>
+  <meta name="description" content="Senior Software Engineer in Phoenix, AZ with 12+ years of experience. Agentic AI, LangGraph, RAG and GCP cloud architecture. Author of an empirical study of LLM structured output failures." />
+  <link rel="canonical" href="https://amitvermaknw.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Amit Verma — Senior Software Engineer | Agentic AI &amp; AI Platform" />
+  <meta property="og:description" content="Senior Software Engineer in Phoenix, AZ with 12+ years of experience. Agentic AI, LangGraph, RAG and GCP cloud architecture. Author of an empirical study of LLM structured output failures." />
+  <meta property="og:url" content="https://amitvermaknw.github.io/" />
+  <meta property="og:image" content="https://amitvermaknw.github.io/Amit_Verma.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a6ef5'/%3E%3Ctext x='16' y='21' font-family='Georgia,serif' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EAV%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
@@ -82,6 +91,25 @@
       color: var(--accent);
       letter-spacing: -0.02em;
       text-decoration: none;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.55rem 0.95rem;
+      cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
     .nav-links {
@@ -297,6 +325,13 @@
       overflow: hidden;
     }
 
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
     @keyframes counter-spin {
       to {
         transform: rotate(-360deg);
@@ -329,6 +364,7 @@
     /* SECTIONS */
     section {
       padding: 6rem 4rem;
+      scroll-margin-top: 3.5rem;
     }
 
     .section-label {
@@ -505,9 +541,70 @@
       font-size: 0.8rem;
     }
 
+    /* RESEARCH */
+    #research {
+      background: var(--surface);
+    }
+
+    .paper-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.25rem;
+      max-width: 920px;
+    }
+
+    .paper-title {
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+
+    .paper-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .paper-title a:hover {
+      color: var(--accent);
+    }
+
+    .paper-meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .paper-card .project-desc {
+      font-size: 0.93rem;
+    }
+
+    .paper-card .project-links {
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 500;
+      padding: 0.12rem 0.55rem;
+      border-radius: 20px;
+      background: var(--accent-light);
+      color: var(--accent2);
+      white-space: nowrap;
+    }
+
+    .ai-card .project-links {
+      margin-top: 1.1rem;
+    }
+
     /* PROJECTS */
     #projects {
-      background: var(--surface);
+      background: var(--bg);
     }
 
     .projects-grid {
@@ -612,7 +709,7 @@
 
     /* AI SECTION */
     #aiprojects {
-      background: var(--bg);
+      background: var(--surface);
     }
 
     .ai-grid {
@@ -622,7 +719,7 @@
     }
 
     .ai-card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
       border-radius: 0 8px 8px 0;
@@ -650,7 +747,7 @@
 
     /* EDUCATION */
     #education {
-      background: var(--surface);
+      background: var(--bg);
     }
 
     .edu-grid {
@@ -716,7 +813,7 @@
 
     /* CONTACT */
     #contact {
-      background: var(--bg);
+      background: var(--surface);
     }
 
     .contact-wrap {
@@ -840,12 +937,39 @@
         padding: 1rem 1.5rem;
       }
 
-      .nav-links {
-        gap: 1rem;
+      .js .nav-toggle {
+        display: block;
       }
 
-      .nav-links a {
-        font-size: 0.75rem;
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 0.4rem 1rem;
+      }
+
+      .js .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 0.5rem 1.5rem 1rem;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .js .nav-links.open {
+        display: flex;
+      }
+
+      .js .nav-links a {
+        display: block;
+        padding: 0.75rem 0;
+      }
+
+      .paper-card {
+        padding: 1.5rem;
       }
 
       .hero {
@@ -904,7 +1028,23 @@
         grid-template-columns: 1fr;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition: none !important;
+      }
+    }
   </style>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body>
@@ -912,9 +1052,11 @@
   <!-- NAV -->
   <nav>
     <a href="#home" class="nav-logo">AV. Portfolio</a>
-    <ul class="nav-links">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
       <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#research">Research</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#aiprojects">AI / ML</a></li>
       <li><a href="#education">Education</a></li>
@@ -925,11 +1067,11 @@
   <!-- HERO -->
   <section class="hero" id="home">
     <div>
-      <p class="hero-eyebrow fade-up">GCP Certified Architect · 15+ Years Experience</p>
+      <p class="hero-eyebrow fade-up">GCP Certified Architect · 12+ Years Experience</p>
       <h1 class="fade-up delay-1">Amit Verma</h1>
-      <p class="hero-title-sub fade-up delay-2">Senior Software Engineer · Full-Stack &amp; Cloud</p>
+      <p class="hero-title-sub fade-up delay-2">Senior Software Engineer | Agentic AI &amp; AI Platform | LangGraph, RAG, Python | GCP Cloud Architect</p>
       <p class="hero-bio fade-up delay-2">
-        Results-driven GCP Certified Architect and Full-Stack Developer with 15+ years delivering scalable, cloud-native
+        Results-driven GCP Certified Architect and Full-Stack Developer with 12+ years delivering scalable, cloud-native
         enterprise solutions. Currently building enterprise-wide GitOps deployment solutions and full-stack applications
         at
         American Express, while actively working on AI/ML — Agentic AI, RAG pipelines, and Vertex AI.
@@ -947,7 +1089,7 @@
       </div>
       <div class="hero-stats fade-up delay-4">
         <div>
-          <div class="stat-num">15+</div>
+          <div class="stat-num">12+</div>
           <div class="stat-label">Years Experience</div>
         </div>
         <div>
@@ -962,7 +1104,7 @@
     </div>
     <div class="hero-avatar-wrap fade-up delay-5">
       <div class="avatar-ring">
-        <div class="avatar-inner"><img src="./Amit_Verma.jpg" height="260px" width="200px" /></div>
+        <div class="avatar-inner"><img src="./Amit_Verma.jpg" alt="Amit Verma" width="260" height="260" /></div>
       </div>
     </div>
   </section>
@@ -993,7 +1135,7 @@
         </div>
         <div class="skill-tags">
           <span class="tag">Node.js</span><span class="tag">Express.js</span>
-          <span class="tag">Python</span><span class="tag">RESTful APIs</span><span class="tag">gRPC</span>
+          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">RESTful APIs</span><span class="tag">gRPC</span>
         </div>
       </div>
 
@@ -1014,7 +1156,7 @@
         <div class="skill-title">Databases</div>
         <div class="skill-desc">Working with relational and NoSQL databases to model and query data at scale.</div>
         <div class="skill-tags">
-          <span class="tag">Firestore</span><span class="tag">MongoDB</span><span class="tag">PostgreSQL</span>
+          <span class="tag">Firestore</span><span class="tag">BigQuery</span><span class="tag">MongoDB</span><span class="tag">PostgreSQL</span>
         </div>
       </div>
 
@@ -1024,9 +1166,9 @@
         <div class="skill-desc">Building intelligent systems with LLMs, RAG pipelines, fine-tuning, and agentic
           workflows.</div>
         <div class="skill-tags">
-          <span class="tag">CrewAI</span><span class="tag">Hugging Face</span>
+          <span class="tag">LangGraph</span><span class="tag">CrewAI</span><span class="tag">Hugging Face</span>
           <span class="tag">RAG</span><span class="tag">PyTorch</span>
-          <span class="tag">Vertex AI</span><span class="tag">ChatGPT API</span>
+          <span class="tag">Vertex AI</span><span class="tag">OpenAI API</span>
           <span class="tag">T5 Fine-tuning</span>
         </div>
       </div>
@@ -1116,6 +1258,48 @@
     </div>
   </section>
 
+  <!-- RESEARCH -->
+  <section id="research">
+    <p class="section-label">Publications</p>
+    <h2>Research</h2>
+    <article class="paper-card">
+      <div class="project-type">arXiv Preprint · Oct 2026</div>
+      <h3 class="paper-title"><a href="https://arxiv.org/abs/2610.33949" target="_blank" rel="noopener">Why Does Structured Output Fail? An
+          Empirical Study of Prompt-Enforced Pydantic Schemas Across Nine LLMs</a></h3>
+      <p class="paper-meta">Amit Verma, sole author · arXiv:2610.33949</p>
+      <p class="project-desc">Production LLM pipelines often put a Pydantic schema in the prompt, validate the reply, and
+        retry on failure. This study classifies why that fails, across 3,997 generation attempts on nine OpenAI and
+        Anthropic models. The most common failure is JSON wrapped in Markdown fences, and removing the fence fixes only
+        48% of those cases. The rest hide further schema violations. The code and data are open and
+        reproducible.</p>
+      <div class="skill-tags">
+        <span class="tag">LLM Reliability</span><span class="tag">Structured Output</span>
+        <span class="tag">LangGraph</span><span class="tag">Pydantic</span><span class="tag">Python</span>
+      </div>
+      <div class="project-links">
+          <a href="https://arxiv.org/abs/2610.33949" target="_blank" rel="noopener" class="project-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M8 13h8M8 17h8" /></svg>
+            Read on arXiv
+          </a>
+          <a href="https://github.com/amitvermaknw/schema-enforcement" target="_blank" rel="noopener" class="project-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+            Code
+          </a>
+          <a href="https://doi.org/10.5281/zenodo.23586834" target="_blank" rel="noopener" class="project-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            Data (Zenodo)
+          </a>
+      </div>
+    </article>
+  </section>
+
   <!-- PERSONAL PROJECTS -->
   <section id="projects">
     <p class="section-label">Portfolio</p>
@@ -1124,6 +1308,64 @@
 
       <div class="project-card">
         <div class="project-num">01</div>
+        <div class="project-type">Mobile Web App · Side Project</div>
+        <div class="project-name">inbits.co</div>
+        <div class="project-desc">News summary mobile web app built with Next.js and OpenAI. Currently integrating a
+          RAG-based news search pipeline using fine-tuned T5 models.</div>
+        <div class="skill-tags" style="margin-bottom:1.25rem;">
+          <span class="tag">Next.js</span><span class="tag">OpenAI</span>
+          <span class="tag">RAG</span><span class="tag">T5</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/amitvermaknw/inbits" target="_blank" rel="noopener" class="project-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+            GitHub
+          </a>
+          <a href="https://www.inbits.co" target="_blank" rel="noopener" class="project-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            InBits.co
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-type">Mobile Web App · Side Project</div>
+        <div class="project-name">DealsBurst.com</div>
+        <div class="project-desc">Daily deals mobile web app with a React.js front end and Node.js services, backed by
+          Firebase Database with Algolia product search, and hosted on Firebase App Hosting.</div>
+        <div class="skill-tags" style="margin-bottom:1.25rem;">
+          <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Algolia</span>
+          <span class="tag">Firebase Database</span><span class="tag">Cloudinary</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/amitvermaknw/dealsburst" target="_blank" rel="noopener" class="project-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+            GitHub
+          </a>
+          <a href="https://www.dealsburst.com" target="_blank" rel="noopener" class="project-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            DealsBurst.com
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">03</div>
         <div class="project-type">Agentic AI</div>
         <div class="project-name">Market Analysis Agent</div>
         <div class="project-desc">Agentic AI system for financial market analysis and automated social media content
@@ -1133,7 +1375,7 @@
           <span class="tag">OpenAI</span><span class="tag">Pydantic</span><span class="tag">SerperDev</span>
         </div>
         <div class="project-links">
-          <a href="https://github.com/amitvermaknw/market-analysis-agent" target="_blank" class="project-link">
+          <a href="https://github.com/amitvermaknw/market-analysis-agent" target="_blank" rel="noopener" class="project-link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path
                 d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
@@ -1144,7 +1386,7 @@
       </div>
 
       <div class="project-card">
-        <div class="project-num">02</div>
+        <div class="project-num">04</div>
         <div class="project-type">RAG Pipeline</div>
         <div class="project-name">RAG Article Summarization</div>
         <div class="project-desc">Retrieval-Augmented Generation pipeline for article search and summarization backed by
@@ -1155,7 +1397,7 @@
           <span class="tag">GCP</span><span class="tag">Firestore</span>
         </div>
         <div class="project-links">
-          <a href="https://github.com/amitvermaknw/rag-with-crewai-flow" target="_blank" class="project-link">
+          <a href="https://github.com/amitvermaknw/rag-with-crewai-flow" target="_blank" rel="noopener" class="project-link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path
                 d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
@@ -1166,7 +1408,7 @@
       </div>
 
       <div class="project-card">
-        <div class="project-num">03</div>
+        <div class="project-num">05</div>
         <div class="project-type">Model Fine-Tuning</div>
         <div class="project-name">Fine-Tune T5-Small</div>
         <div class="project-desc">Fine-tuned Google's T5-Small model on the CNN/DailyMail dataset for article
@@ -1176,71 +1418,12 @@
           <span class="tag">PyTorch</span><span class="tag">T5</span><span class="tag">Vertex AI</span>
         </div>
         <div class="project-links">
-          <a href="https://github.com/amitvermaknw/fine-tune-t5-small-model" target="_blank" class="project-link">
+          <a href="https://github.com/amitvermaknw/fine-tune-t5-small-model" target="_blank" rel="noopener" class="project-link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path
                 d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
             </svg>
             GitHub
-          </a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-num">04</div>
-        <div class="project-type">Mobile Web App · Side Project</div>
-        <div class="project-name">inbits.co</div>
-        <div class="project-desc">News summary mobile web app built with Next.js and OpenAI. Currently integrating a
-          RAG-based news search pipeline using fine-tuned T5 models.</div>
-        <div class="skill-tags" style="margin-bottom:1.25rem;">
-          <span class="tag">Next.js</span><span class="tag">OpenAI</span>
-          <span class="tag">RAG</span><span class="tag">T5</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/amitvermaknw/inbits" target="_blank" class="project-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path
-                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-            </svg>
-            GitHub
-          </a>
-          <a href="https://www.inbits.co" target="_blank" class="project-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="2" y1="12" x2="22" y2="12" />
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
-            InBits.co
-          </a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-num">04</div>
-        <div class="project-type">Mobile Web App · Side Project</div>
-        <div class="project-name">DealsBurst.com</div>
-        <div class="project-desc">Deals app for mobile web app built with react.js in front end and node.js at service
-          side. integrated
-          with firebase database and hosted on firebase app hosting.</div>
-        <div class="skill-tags" style="margin-bottom:1.25rem;">
-          <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Algolia</span>
-          <span class="tag">Firebase Database</span><span class="tag">Cloudinary</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/amitvermaknw/dealsburst" target="_blank" class="project-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path
-                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-            </svg>
-            GitHub
-          </a>
-          <a href="https://www.dealsburst.com" target="_blank" class="project-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="2" y1="12" x2="22" y2="12" />
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
-            InBits.co
           </a>
         </div>
       </div>
@@ -1253,6 +1436,31 @@
     <p class="section-label">Current Focus</p>
     <h2>AI / ML Initiatives</h2>
     <div class="ai-grid">
+
+      <div class="ai-card">
+        <div class="ai-card-title">🏡 Gavvy by GavNest — Home-Buying Agent <span class="status-pill">In development</span></div>
+        <div class="ai-card-desc">A neutral, education-only AI companion for home buyers. LangGraph agents cover readiness,
+          mortgage, property and contract questions, using mortgage-rate, flood-zone and HOA document data.</div>
+        <div class="skill-tags"><span class="tag">LangGraph</span><span class="tag">FastAPI</span><span
+            class="tag">Next.js</span><span class="tag">Cloud Run</span><span class="tag">Firestore</span></div>
+        <div class="project-links">
+          <a href="https://www.gavnest.com" target="_blank" rel="noopener" class="project-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            GavNest.com
+          </a>
+          <a href="https://github.com/amitvermaknw/gavnest-agent" target="_blank" rel="noopener" class="project-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
 
       <div class="ai-card">
         <div class="ai-card-title">🤖 Agentic AI — Financial Analysis</div>
@@ -1354,15 +1562,7 @@
           </div>
         </a>
 
-        <!-- <a href="tel:6232290191" class="contact-item">
-          <span class="contact-emoji">📞</span>
-          <div>
-            <div class="contact-name">Phone</div>
-            <div class="contact-detail">623-229-0191</div>
-          </div>
-        </a> -->
-
-        <a href="https://linkedin.com/in/amitvermaknw" target="_blank" class="contact-item">
+        <a href="https://linkedin.com/in/amitvermaknw" target="_blank" rel="noopener" class="contact-item">
           <span class="contact-emoji">💼</span>
           <div>
             <div class="contact-name">LinkedIn</div>
@@ -1370,7 +1570,7 @@
           </div>
         </a>
 
-        <a href="https://github.com/amitvermaknw" target="_blank" class="contact-item">
+        <a href="https://github.com/amitvermaknw" target="_blank" rel="noopener" class="contact-item">
           <span class="contact-emoji">🐙</span>
           <div>
             <div class="contact-name">GitHub</div>
@@ -1378,13 +1578,13 @@
           </div>
         </a>
 
-        <a href="#" class="contact-item">
+        <div class="contact-item">
           <span class="contact-emoji">📍</span>
           <div>
             <div class="contact-name">Location</div>
             <div class="contact-detail">Phoenix, AZ</div>
           </div>
-        </a>
+        </div>
 
       </div>
     </div>
@@ -1392,9 +1592,24 @@
 
   <!-- FOOTER -->
   <footer>
-    <span>© 2025 Amit Verma. All rights reserved.</span>
+    <span>© <span id="year">2026</span> Amit Verma. All rights reserved.</span>
     <!-- <span>Built with HTML, CSS &amp; GitHub Pages</span> -->
   </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    (function () {
+      var btn = document.querySelector('.nav-toggle');
+      var menu = document.getElementById('nav-links');
+      function setOpen(open) {
+        menu.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      }
+      btn.addEventListener('click', function () { setOpen(!menu.classList.contains('open')); });
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    })();
+  </script>
 
 </body>
 
